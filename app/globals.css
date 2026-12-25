@@ -1,26 +1,39 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Only look for class names where the UI lives, not in the game server or its packages. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), sans-serif;
+  --color-ink: #0b0d10;
+  --color-panel: #14181d;
+  --color-raised: #1d2329;
+  --color-line: #2b333b;
+  --color-mute: #93a0ac;
+  --color-flame: #ff5a1f;
+  --color-nitro: #35b6ff;
+  --color-go: #35d07f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { color-scheme: dark; }
+body { background: var(--color-ink); color: #eef2f5; font-family: var(--font-sans); }
+button, [role="button"], a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--color-nitro); outline-offset: 2px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility display { font-family: var(--font-display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em; line-height: 0.95; }
+@utility panel { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 6px; }
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 4px;
+  font-weight: 700; background: var(--color-raised); border: 1px solid var(--color-line); cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  &:hover:not(:disabled) { border-color: #51606d; background: #262e36; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
+@utility btn-flame {
+  background: var(--color-flame); border-color: var(--color-flame); color: #160600;
+  &:hover:not(:disabled) { background: #ff7440; border-color: #ff7440; }
+}
+@utility hud-text { text-shadow: 0 1px 6px rgb(0 0 0 / 0.75), 0 0 2px rgb(0 0 0 / 0.6); font-variant-numeric: tabular-nums; }
+
+@keyframes pop { from { transform: scale(1.7); opacity: 0; } 25% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

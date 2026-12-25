@@ -1,0 +1,20 @@
+# Game server on Render (free plan). In Render: New > Blueprint > this repository.
+# The website itself goes on Vercel. See "Deploy" in README.md.
+services:
+  - type: web
+    name: vp-car-racer-server
+    runtime: node
+    plan: free
+    # Closest to your players: singapore, frankfurt, oregon, ohio or virginia.
+    # It cannot be changed after the service is created.
+    region: singapore
+    rootDir: racer-server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Render asks for this one. Use the same value on Vercel.
+      - key: GAME_TOKEN_SECRET
+        sync: false
